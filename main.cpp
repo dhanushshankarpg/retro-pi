@@ -1,5 +1,22 @@
-#include <iostream>
+#include <SFML/Graphics.hpp>
 
-int main(int, char**){
-    std::cout << "Hello, from retro-pi-game!\n";
+int main()
+{
+    auto window = sf::RenderWindow(sf::VideoMode({720, 720}),
+                                   "CMake SFML Project");
+    window.setFramerateLimit(144);
+
+    while (window.isOpen())
+    {
+        while (const std::optional event = window.pollEvent())
+        {
+            if (event->is<sf::Event::Closed>())
+            {
+                window.close();
+            }
+        }
+
+        window.clear();
+        window.display();
+    }
 }
